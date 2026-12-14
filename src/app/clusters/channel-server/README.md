@@ -37,8 +37,9 @@ delegate:
 -   `HandleGet*` methods must encode a value. `Lineup` and `CurrentChannel` can
     be null.
 -   The cluster does not report attribute changes to subscribers. Call
-    `MatterReportingAttributeChangeCallback` when a value returned by the
-    delegate changes.
+    `ChannelCluster::NotifyAttributeChanged` when a value returned by the
+    delegate changes. ZAP applications get the cluster instance with
+    `Channel::FindClusterOnEndpoint(endpoint)`.
 -   `GetFeatureMap` is called on every `FeatureMap` read and whenever the
     attribute or command lists are read. The cluster does not report changes of
     the returned value to subscribers, so the value should stay constant while
